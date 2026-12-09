@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terveelliset elämäntavat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="index.html">Terveelliset elämäntavat</a>
+    <nav>
+      <a class="active" aria-current="page" href="index.html">Etusivu</a>
+      <a href="hyvinvointi.html">Hyvinvointi</a>
+      <a href="ravinto.html">Ravinto</a>
+      <a href="liikunta.html">Liikunta</a>
+      <a href="uni.html">Uni</a>
+      <a href="lahteet.html">Lähteet</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero hero-home">
+      <div class="hero-text">
+        <span class="info-label">TERVEYS JA HYVINVOINTI</span>
+
+        <h1>Kohti terveellisempää arkea</h1>
+
+        <p>Hyvinvointi rakentuu päivittäisistä valinnoista.
+        Monipuolinen ravinto, säännöllinen liikunta ja
+        riittävä uni auttavat jaksamaan arjessa.</p>
+
+        <a class="button" href="hyvinvointi.html">Lue lisää →</a>
+      </div>
+
+      <img src="kuvat/etusivu.jpg" alt="Talvinen maisema">
+    </section>
+
+    <!-- UUSI: Vierityksen aloitus -->
+
+    <div class="scroll-intro">
+      <h2>Hyvinvoinnin kolme perustekijää</h2>
+      <p>Tutustu terveellisten elämäntapojen perusteisiin.</p>
+      <span class="scroll-arrow" aria-hidden="true">↓</span>
+    </div>
+
+    <!-- UUSI: Ravinnon esittely -->
+
+    <section class="showcase reveal">
+
+      <div class="showcase-image">
+        <img src="kuvat/ravinto.jpeg" alt="Itse valmistettu pastasalaatti">
+      </div>
+
+      <div class="showcase-text">
+        <span class="showcase-label">01 / RAVINTO</span>
+
+        <h2>Hyvinvointi alkaa ravinnosta</h2>
+
+        <p>Monipuolinen ruokavalio antaa keholle
+        sen tarvitsemaa energiaa ja ravintoaineita.
+        Terveelliset ruokailutottumukset tukevat
+        päivittäistä jaksamista ja palautumista.</p>
+
+        <a class="button" href="ravinto.html">
+          Tutustu ravintoon →
+        </a>
+      </div>
+
+    </section>
+
+    <!-- UUSI: Liikunnan esittely -->
+
+    <section class="showcase reverse reveal">
+
+      <div class="showcase-image">
+        <img src="kuvat/liikunta.jpg" alt="Aktiivisuuden seuranta">
+      </div>
+
+      <div class="showcase-text">
+        <span class="showcase-label">02 / LIIKUNTA</span>
+
+        <h2>Liiku kohti parempaa hyvinvointia</h2>
+
+        <p>Säännöllinen liikunta vahvistaa kehoa,
+        kehittää kestävyyttä ja tukee mielialaa.
+        Jokainen askel on osa aktiivisempaa arkea.</p>
+
+        <a class="button" href="liikunta.html">
+          Tutustu liikuntaan →
+        </a>
+      </div>
+
+    </section>
+
+    <!-- UUSI: Unen esittely -->
+
+    <section class="showcase reveal">
+
+      <div class="showcase-image">
+        <img src="kuvat/uni.jpg" alt="Unen seuranta">
+      </div>
+
+      <div class="showcase-text">
+        <span class="showcase-label">03 / UNI</span>
+
+        <h2>Anna kehollesi aikaa palautua</h2>
+
+        <p>Riittävä ja laadukas uni on tärkeä osa
+        terveyttä. Uni auttaa kehoa palautumaan
+        sekä tukee muistia, keskittymistä ja jaksamista.</p>
+
+        <a class="button" href="uni.html">
+          Tutustu uneen →
+        </a>
+      </div>
+
+    </section>
+
+    <section class="info-box">
+      <div class="info-heading">
+        <span class="info-icon">♥</span>
+        <h2>Pienet muutokset, suuri merkitys</h2>
+      </div>
+
+      <div class="info-content">
+        <p>Terveellinen elämä ei tarkoita täydellisyyttä.
+        Tärkeintä on löytää itselle sopiva tasapaino
+        ruokailun, liikkumisen ja levon välillä.</p>
+
+        <a class="button" href="hyvinvointi.html">
+          Tutustu hyvinvointiin →
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Ivan Chaykin | Terveelliset elämäntavat</p>
+  </footer>
+
+  <!-- UUSI: Kaksisuuntainen vieritysanimaatio -->
+
+  <script>
+    const sections = document.querySelectorAll('.reveal');
+    const banner = document.querySelector('.hero-home');
+
+    function sectionTop(element) {
+        let top = 0;
+
+        while (element) {
+            top += element.offsetTop;
+            element = element.offsetParent;
+        }
+
+        return top;
+    }
+
+    function revealOnScroll() {
+        const triggerPoint =
+            window.scrollY + window.innerHeight * 0.85;
+
+        const bannerGone =
+            banner.getBoundingClientRect().bottom <= 0;
+
+        sections.forEach((section, index) => {
+            const ready = sectionTop(section) < triggerPoint;
+            const canShow = index === 0 ? ready && bannerGone : ready;
+
+            section.classList.toggle(
+                'visible',
+                canShow || section.contains(document.activeElement)
+            );
+        });
+    }
+
+    if (!window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches) {
+
+        sections.forEach(section => {
+            section.classList.add('animate');
+
+            section.addEventListener('focusin', revealOnScroll);
+        });
+
+        window.addEventListener('scroll', revealOnScroll, {
+            passive: true
+        });
+
+        window.addEventListener('resize', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        revealOnScroll();
+    }
+</script>
+
+</body>
+</html>

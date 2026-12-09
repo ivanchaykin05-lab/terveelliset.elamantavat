@@ -1,0 +1,838 @@
+
+/* FONTIT */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap');
+
+@font-face {
+    font-family: 'Oulun Graadi';
+    src: url('fontit/OulunGraadi.woff2') format('woff2');
+    font-display: swap;
+}
+
+
+/* SIVUSTON VÄRIT */
+
+:root {
+    --blue: #001E96;
+    --pink: #E10069;
+    --white: #FFFFFF;
+    --black: #000000;
+    --heading-font: 'Oulun Graadi', 'Barlow', sans-serif;
+    --body-font: 'Barlow', sans-serif;
+}
+
+
+/* YLEISET ASETUKSET */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+}
+
+body {
+    font-family: var(--body-font);
+    background-color: var(--white);
+    color: var(--black);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* YLÄTUNNISTE */
+
+header {
+    background-color: var(--blue);
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    color: var(--white);
+    font-size: 26px;
+    font-weight: 700;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+
+/* NAVIGOINTI */
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18px;
+    padding-bottom: 5px;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s;
+}
+
+nav a:hover,
+nav a.active,
+nav a[aria-current="page"] {
+    border-bottom-color: var(--pink);
+}
+
+
+/* PÄÄSISÄLTÖ */
+
+main {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px;
+    flex: 1;
+}
+
+
+/* OTSIKOT JA TEKSTIT */
+
+h1,
+h2,
+h3 {
+    font-family: var(--heading-font);
+    color: var(--blue);
+    overflow-wrap: break-word;
+}
+
+h1 {
+    font-size: 48px;
+    line-height: 1.15;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 5px;
+    background-color: var(--pink);
+    margin-top: 20px;
+    border-radius: 5px;
+}
+
+h2 {
+    font-size: 26px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+li {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+main a {
+    color: var(--blue);
+    overflow-wrap: anywhere;
+}
+
+
+/* NÄPPÄIMISTÖLLÄ NAVIGOINTI */
+
+a:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 4px;
+}
+
+header a:focus-visible {
+    outline-color: var(--white);
+}
+
+a.button:focus-visible {
+    outline-color: var(--blue);
+}
+
+.hero-home a.button:focus-visible {
+    outline-color: var(--white);
+}
+
+
+/* SIVUJEN ESITTELYOSIOT */
+
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.hero-text {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* RAVINTO-, LIIKUNTA- JA UNIKUVAT */
+
+.hero:not(.hero-home) > img {
+    display: block;
+    width: 42%;
+    height: auto;
+    max-height: 440px;
+    object-fit: contain;
+    border-radius: 20px;
+    background: transparent;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+
+/* RAVINTOKUVAN RAJAUS */
+
+.hero:not(.hero-home) img[src$="ravinto.jpeg"] {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* LIIKUNTA- JA UNIKUVAT ILMAN KEHYKSIÄ */
+
+.hero:not(.hero-home) img[src$="liikunta.jpg"],
+.hero:not(.hero-home) img[src$="uni.jpg"] {
+    width: auto;
+    max-width: 42%;
+    height: auto;
+    max-height: 440px;
+    object-fit: contain;
+}
+
+
+/* ETUSIVUN SUURI BANNERI */
+
+.hero-home {
+    position: relative;
+    min-height: 550px;
+    border-radius: 25px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background-color: var(--blue);
+}
+
+.hero-home > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: center 70%;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+}
+
+.hero-home::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.85),
+        rgba(0, 0, 0, 0.15)
+    );
+    pointer-events: none;
+}
+
+.hero-home .hero-text {
+    position: relative;
+    z-index: 1;
+    max-width: 580px;
+    padding: 50px;
+    color: var(--white);
+}
+
+.hero-home h1 {
+    color: var(--white);
+    font-size: 55px;
+}
+
+.hero-home p {
+    color: var(--white);
+}
+
+
+/* PAINIKKEET */
+
+main .button {
+    display: inline-block;
+    background-color: var(--pink);
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition:
+        background-color 0.3s,
+        transform 0.3s;
+}
+
+main .button:hover {
+    background-color: var(--blue);
+    transform: translateY(-3px);
+}
+
+
+/* ETUSIVUN VIERITYKSEN ALOITUS */
+
+.scroll-intro {
+    text-align: center;
+    padding: 100px 20px 140px;
+}
+
+.scroll-intro h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.scroll-arrow {
+    display: block;
+    font-size: 40px;
+    color: var(--pink);
+    margin-top: 25px;
+    animation: arrowBounce 1.5s ease-in-out 3;
+}
+
+
+/* NUOLEN ANIMAATIO */
+
+@keyframes arrowBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(12px);
+    }
+}
+
+
+/* SUURET PREMIUM-ESITTELYOSIOT */
+
+.showcase {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    min-height: 450px;
+    padding: 45px;
+    margin: 0 0 200px;
+    border: 2px solid var(--pink);
+    border-radius: 25px;
+    background-color: var(--white);
+    box-shadow: 0 10px 30px #00000012;
+}
+
+
+/* KUVAN JA TEKSTIN JÄRJESTYKSEN VAIHTAMINEN */
+
+.showcase.reverse {
+    flex-direction: row-reverse;
+}
+
+
+/* ESITTELYOSIOIDEN KUVAT */
+
+.showcase-image {
+    width: 45%;
+    flex-shrink: 0;
+}
+
+.showcase-image img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 380px;
+    height: auto;
+    object-fit: contain;
+    border: none;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 20px;
+    margin: auto;
+}
+
+
+/* ESITTELYOSIOIDEN TEKSTIT */
+
+.showcase-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.showcase-text h2 {
+    font-size: 38px;
+    color: var(--blue);
+    margin-top: 15px;
+    line-height: 1.2;
+}
+
+.showcase-label {
+    color: var(--pink);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+
+
+/* NÄYTTÄVÄ KAKSISUUNTAINEN VIERITYSANIMAATIO */
+
+.showcase.reveal.animate {
+    opacity: 0;
+    transform: translateY(80px) scale(0.35);
+    transform-origin: center;
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.9s ease-in-out;
+}
+
+
+/* OSIO PONNAHTAA NÄKYVIIN */
+
+.showcase.reveal.animate.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+
+    transition:
+        opacity 0.7s ease,
+        transform 1.4s cubic-bezier(
+            0.34,
+            1.56,
+            0.64,
+            1
+        );
+}
+
+
+/* SAAVUTETTAVA NÄPPÄIMISTÖNAVIGOINTI */
+
+.showcase.reveal.animate:focus-within {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition: none;
+}
+
+
+/* HYVINVOINTISIVUN TIETOKORTIT */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+}
+
+main .stat-card {
+    display: block;
+    background-color: var(--blue);
+    color: var(--white);
+    text-align: center;
+    padding: 35px 20px;
+    border-radius: 20px;
+    border: 3px solid var(--pink);
+    text-decoration: none;
+    box-shadow: 0 8px 25px #00000020;
+
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px #00000030;
+}
+
+.stat-card h2 {
+    color: var(--white);
+    font-size: 24px;
+}
+
+.stat-number {
+    font-size: clamp(30px, 3.5vw, 42px);
+    font-weight: 800;
+    display: block;
+    margin: 15px 0;
+}
+
+.stat-icon {
+    font-size: 40px;
+}
+
+.stat-card p {
+    font-size: 16px;
+    color: var(--white);
+}
+
+
+/* MODERNIT PREMIUM-TEKSTIKUPLAT */
+
+.info-box {
+    background-color: var(--white);
+    border: 3px solid var(--pink);
+    border-radius: 22px;
+    overflow: hidden;
+    margin: 30px 0;
+    box-shadow: 0 8px 25px #00000012;
+    transition: box-shadow 0.3s;
+}
+
+.info-box:hover {
+    box-shadow: 0 10px 30px #E1006925;
+}
+
+
+/* TEKSTIKUPLIEN TUMMANSININEN OTSIKKOALUE */
+
+.info-heading {
+    background-color: var(--blue);
+    color: var(--white);
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border-bottom: 3px solid var(--pink);
+}
+
+.info-heading h2 {
+    color: var(--white);
+    margin: 0;
+    font-size: 25px;
+}
+
+.info-heading > div {
+    min-width: 0;
+}
+
+
+/* TEKSTIKUPLIEN KUVAKKEET */
+
+.info-icon {
+    background-color: #FFFFFF20;
+    border-radius: 12px;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    flex-shrink: 0;
+}
+
+
+/* PIENET AIHEOTSIKOT */
+
+.info-label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--white);
+}
+
+
+/* TEKSTIKUPLIEN SISÄLTÖ */
+
+.info-content {
+    padding: 30px;
+}
+
+.info-content > :first-child {
+    margin-top: 0;
+}
+
+.info-content > :last-child {
+    margin-bottom: 0;
+}
+
+
+/* SUURET KOROSTETUT NUMEROT */
+
+.big-number {
+    color: var(--pink);
+    font-size: 55px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 20px;
+}
+
+.big-number span {
+    color: var(--blue);
+    font-size: 24px;
+    font-weight: 600;
+}
+
+
+/* EROTTAVAT VIIVAT */
+
+.info-content hr {
+    border: 0;
+    border-top: 1px solid #DDDDDD;
+    margin: 20px 0;
+}
+
+
+/* LÄHDELINKIT */
+
+.source-link {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.source-link:hover {
+    color: var(--pink);
+}
+
+
+/* ALATUNNISTE */
+
+footer {
+    background-color: var(--black);
+    color: var(--white);
+    text-align: center;
+    padding: 20px;
+}
+
+footer p {
+    font-size: 16px;
+}
+
+
+/* TABLETTIEN NÄKYMÄ */
+
+@media (max-width: 1100px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .logo {
+        text-align: center;
+    }
+}
+
+
+/* PUHELIMIEN NÄKYMÄ */
+
+@media (max-width: 800px) {
+
+    header {
+        padding: 20px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 16px;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .hero {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .hero:not(.hero-home) > img {
+        width: 100%;
+    }
+
+    .hero:not(.hero-home) img[src$="liikunta.jpg"],
+    .hero:not(.hero-home) img[src$="uni.jpg"] {
+        width: auto;
+        max-width: 100%;
+    }
+
+    .hero-home {
+        min-height: 440px;
+        flex-direction: row;
+    }
+
+    .hero-home .hero-text {
+        padding: 25px;
+    }
+
+    .hero-home h1 {
+        font-size: 36px;
+    }
+
+    .hero-home::after {
+        background: rgba(0, 0, 0, 0.6);
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .scroll-intro {
+        padding: 70px 10px 90px;
+    }
+
+    .scroll-intro h2 {
+        font-size: 28px;
+    }
+
+    .showcase,
+    .showcase.reverse {
+        flex-direction: column;
+        gap: 25px;
+        min-height: auto;
+        padding: 25px;
+        margin-bottom: 120px;
+    }
+
+    .showcase-image {
+        width: 100%;
+    }
+
+    .showcase-text h2 {
+        font-size: 28px;
+    }
+
+    .showcase-text {
+        width: 100%;
+    }
+
+    .info-heading {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .info-heading h2 {
+        font-size: 21px;
+    }
+
+    .info-content {
+        padding: 22px;
+    }
+
+    .big-number {
+        font-size: 42px;
+    }
+
+    .big-number span {
+        font-size: 20px;
+    }
+}
+
+
+/* PIENET PUHELIMET */
+
+@media (max-width: 400px) {
+
+    main {
+        padding: 15px;
+    }
+
+    .hero-home .hero-text {
+        padding: 20px;
+    }
+
+    .hero-home h1 {
+        font-size: 30px;
+    }
+
+    .showcase {
+        padding: 20px;
+    }
+
+    .info-heading {
+        padding: 15px;
+    }
+
+    .info-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+    }
+
+    .info-content {
+        padding: 18px;
+    }
+
+    .info-content ul {
+        padding-left: 22px;
+    }
+
+    .big-number {
+        font-size: 36px;
+    }
+
+    .big-number span {
+        display: block;
+        margin-top: 8px;
+    }
+}
+
+
+/* SAAVUTETTAVUUS JA LIIKKEEN VÄHENTÄMINEN */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .showcase.reveal.animate,
+    .showcase.reveal.animate.visible {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+    }
+
+    .stat-card:hover,
+    main .button:hover {
+        transform: none;
+    }
+}
